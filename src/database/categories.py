@@ -125,6 +125,29 @@ def get_all_categories():
 
     return categories
 
+def get_categories_by_meal_type(meal_type_id):
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        SELECT
+            category_id,
+            category_name
+        FROM categories
+        WHERE meal_type_id = ?
+        ORDER BY category_name
+        """,
+        (meal_type_id,)
+    )
+
+    categories = cursor.fetchall()
+
+    connection.close()
+
+    return categories
+
 if __name__ == "__main__":
 
     # Initialise database
