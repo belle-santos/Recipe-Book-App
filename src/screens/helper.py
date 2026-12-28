@@ -11,6 +11,8 @@ from kivy.uix.widget import Widget
 from kivy.uix.floatlayout import FloatLayout
 
 
+
+
 class Helper:
 
     def section_label(self, text, font_size):
@@ -89,27 +91,45 @@ class Helper:
         title,
         image_path=None,
         on_release=None,
-        fallback_colour=(0.85, 0.85, 0.85, 1)
+        fallback_colour=(0.85, 0.85, 0.85, 1),
+        horizontal=False
     ):
 
-        button = Button(
-            text=title,
-            background_normal="",
-            background_down="",
-            background_color=(0, 0, 0, 0),
-            color=(1, 1, 1, 1),
-            font_size=16,
-            bold=True,
-            halign="center",
-            valign="middle",
-            size_hint=(1, None),
-            height=160
-        )
+        if horizontal:
+            button = Button(
+                text=title,
+                background_normal="",
+                background_down="",
+                background_color=(0, 0, 0, 0),
+                color=(1, 1, 1, 1),
+                font_size=16,
+                bold=True,
+                halign="center",
+                valign="middle",
+                size_hint=(None, None),
+                size=(80, 60),
+                padding=(5,5)
+            )
+
+        else:
+            button = Button(
+                text=title,
+                background_normal="",
+                background_down="",
+                background_color=(0, 0, 0, 0),
+                color=(1, 1, 1, 1),
+                font_size=16,
+                bold=True,
+                halign="center",
+                valign="middle",
+                size_hint=(1, None),
+                height=160
+            )
 
         button.bind(
             size=lambda instance, value: setattr(
-                instance, "text_size",
-                (instance.width - 15, instance.height - 15)
+                instance, "text_size", value
+                # (instance.width - 15, instance.height - 15)
             )
         )
 

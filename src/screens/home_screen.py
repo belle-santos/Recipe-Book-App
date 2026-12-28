@@ -8,10 +8,13 @@ from kivy.app import App
 
 class HomeScreen(Screen):
 
-    def __init__(self, **kwargs):
+    def __init__(self, screen_manager, **kwargs):
         super().__init__(**kwargs)
+        self.screen_manager = screen_manager
         self.app = App.get_running_app()
+        self.name = "home"
         self.build_screen()
+        
 
     def build_screen(self):
 
@@ -104,11 +107,11 @@ class HomeScreen(Screen):
 
         if option == "By Category":
 
-            self.app.open_tile_screen("category")
+            self.app.open_explore_by_screen("category")
 
         elif option == "By Cuisine":
 
-            self.app.open_tile_screen("cuisine")
+            self.app.open_explore_by_screen("cuisine")
     
     def on_pre_enter(self):
 

@@ -7,7 +7,8 @@ from src.widgets.header import Header
 from src.widgets.navigation import Navigation
 
 from src.screens.home_screen import HomeScreen
-from src.screens.tile_screen import TileScreen
+from src.screens.explore_by_screen import ExploreByScreen
+from src.screens.list_screen import ListScreen
 # from src.screens.favourites_screen import FavouritesScreen
 # from src.screens.settings_screen import SettingsScreen
 
@@ -27,15 +28,16 @@ class RecipeBookApp(App):
 
         self.header = Header()
         self.screen_manager = ScreenManager()
-        navigation = Navigation(screen_manager=self.screen_manager)
+        navigation = Navigation(self.screen_manager)
+        self.explore_by_screen = ExploreByScreen(self.screen_manager)
+        self.list_screen = ListScreen(self.screen_manager)
 
-        self.screen_manager.add_widget(HomeScreen(name="home"))
-        # self.screen_manager.add_widget(CategoriesScreen(name="categories"))
+        self.screen_manager.add_widget(HomeScreen(self.screen_manager))
+        # self.screen_manager.add_widget(ExploreByScreen(name="categories"))
         # self.screen_manager.add_widget(FavouritesScreen(name="favourites"))
         # self.screen_manager.add_widget(SettingsScreen(name="settings"))
-
-        self.tile_screen = TileScreen(name="tiles", screen_manager=self.screen_manager)
-        self.screen_manager.add_widget(self.tile_screen)
+        self.screen_manager.add_widget(self.list_screen)
+        self.screen_manager.add_widget(self.explore_by_screen)
 
         # Add components
         main_layout.add_widget(self.header)
@@ -44,12 +46,22 @@ class RecipeBookApp(App):
 
         return main_layout
     
-    def open_tile_screen(self, tile_type):
+    def open_explore_by_screen(self, selected):
 
-        self.tile_screen.display_tiles(tile_type)
+        self.explore_by_screen.display_explore_by(selected)
 
-        self.screen_manager.current = "tiles"
+        self.screen_manager.current = "explore_by"
 
+    def open_list_screen(self, selected, name):
+
+        last_screen = self.screen_manager.current
+        self.list_screen.display_list_screen(selected, name, last_screen)
+
+        self.screen_manager.current = "list"
+
+    def switch_screen(self, screen_name):
+
+        self.screen_manager.current = screen_name
 
 
 

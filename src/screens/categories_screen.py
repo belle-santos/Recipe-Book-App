@@ -57,7 +57,7 @@ class CategoriesScreen(Screen, Helper):
 
     def load_categories(self):
 
-        # Clear existing tiles
+        # Clear existing explore_by
         self.category_grid.clear_widgets()
 
         # Get categories from database
@@ -76,7 +76,7 @@ class CategoriesScreen(Screen, Helper):
 
             return
 
-        # Create category tiles
+        # Create category explore_by
         for category in categories:
 
             category_id = category[0]

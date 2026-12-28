@@ -137,7 +137,7 @@ def get_categories_by_meal_type(meal_type_id):
             category_name
         FROM categories
         WHERE meal_type_id = ?
-        ORDER BY category_name
+        ORDER BY category_id
         """,
         (meal_type_id,)
     )

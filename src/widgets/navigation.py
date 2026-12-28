@@ -45,7 +45,7 @@ class Navigation(BoxLayout):
         )
 
         button.bind(
-            on_release=lambda instance: self.switch_screen(screen_name)
+            on_release=lambda instance: self.app.switch_screen(screen_name)
         )
 
         self.buttons[screen_name] = button
