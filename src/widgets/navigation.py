@@ -1,3 +1,4 @@
+from kivy.app import App
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 
@@ -8,6 +9,7 @@ class Navigation(BoxLayout):
         super().__init__(**kwargs)
 
         self.screen_manager = screen_manager
+        self.app = App.get_running_app()
 
         self.orientation = "horizontal"
         self.size_hint_y = None
@@ -16,11 +18,31 @@ class Navigation(BoxLayout):
         # Navigation buttons
         self.buttons = {}
 
-        self.create_button("", "home")
-        self.create_button("", "new_recipe")
-        self.create_button("", "search")
-        self.create_button("", "meal_plan")
-        self.create_button("", "shopping_list")
+        self.create_button(
+            "", 
+            "home",
+            lambda instance: self.app.go_home()
+        )
+        self.create_button(
+            "", 
+            "new_recipe",
+            lambda instance: self.app.switch_screen("new_recipe")
+        )
+        self.create_button(
+            "", 
+            "search", 
+            lambda instance: self.app.switch_screen("search")
+        )
+        self.create_button(
+            "", 
+            "meal_plan", 
+            lambda instance: self.app.switch_screen("meal_plan")
+        )
+        self.create_button(
+            "", 
+            "shopping_list", 
+            lambda instance: self.app.switch_screen("shopping_list")
+        )
 
         # Listen for screen changes
         self.screen_manager.bind(
@@ -33,7 +55,7 @@ class Navigation(BoxLayout):
             self.screen_manager.current
         )
 
-    def create_button(self, text, screen_name):
+    def create_button(self, text, screen_name, action):
 
         button = Button(
             text=text,
@@ -44,17 +66,11 @@ class Navigation(BoxLayout):
             color=(0.6, 0.6, 0.6, 1)
         )
 
-        button.bind(
-            on_release=lambda instance: self.app.switch_screen(screen_name)
-        )
+        button.bind(on_release=action)
 
         self.buttons[screen_name] = button
 
         self.add_widget(button)
-
-    def switch_screen(self, screen_name):
-
-        self.screen_manager.current = screen_name
 
     def update_active_button(self, instance, current_screen):
 

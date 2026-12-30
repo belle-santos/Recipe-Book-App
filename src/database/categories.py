@@ -125,10 +125,25 @@ def get_all_categories():
 
     return categories
 
-def get_categories_by_meal_type(meal_type_id):
+def get_categories_by_meal_type(meal_type_id=None, meal_type_name=None):
 
     connection = get_connection()
     cursor = connection.cursor()
+
+    if meal_type_name:
+        meal_type_name = meal_type_name.strip().title()
+        cursor.execute(
+            """
+            SELECT
+                meal_type_id
+            FROM meal_types
+            WHERE meal_type_name = ?
+            
+            """,
+            (meal_type_name, )
+        )
+        meal_type = cursor.fetchone()
+        meal_type_id = meal_type[0]
 
     cursor.execute(
         """

@@ -5,6 +5,13 @@ from kivy.uix.scrollview import ScrollView
 from kivy.uix.label import Label
 from kivy.app import App
 
+from src.widgets.header import Header
+
+from src.database import (
+    get_all_meal_types,
+    get_categories_by_meal_type
+)
+
 
 class HomeScreen(Screen):
 
@@ -14,16 +21,21 @@ class HomeScreen(Screen):
         self.app = App.get_running_app()
         self.name = "home"
         self.build_screen()
+        self.selected_option = None
         
 
     def build_screen(self):
 
         # Main layout
-        main_layout = BoxLayout(
+        self.main_layout = BoxLayout(
             orientation="vertical",
             padding=15,
             spacing=10
         )
+
+        # Add header
+        self.header = Header(title="Home")
+        self.main_layout.add_widget(self.header)
 
         # Scrollable content
         scroll_view = ScrollView(
@@ -31,7 +43,7 @@ class HomeScreen(Screen):
         )
 
         # Vertical button container
-        button_layout = BoxLayout(
+        self.button_layout = BoxLayout(
             orientation="vertical",
             spacing=15,
             padding=[0, 5],
@@ -56,10 +68,10 @@ class HomeScreen(Screen):
             )
         )
 
-        button_layout.add_widget(heading)
+        self.button_layout.add_widget(heading)
 
-        button_layout.bind(
-            minimum_height=button_layout.setter("height")
+        self.button_layout.bind(
+            minimum_height=self.button_layout.setter("height")
         )
 
         # Browse options
@@ -95,29 +107,24 @@ class HomeScreen(Screen):
                     self.select_browse_option(selected_option)
             )
 
-            button_layout.add_widget(button)
+            self.button_layout.add_widget(button)
 
-        scroll_view.add_widget(button_layout)
+        scroll_view.add_widget(self.button_layout)
 
-        main_layout.add_widget(scroll_view)
+        self.main_layout.add_widget(scroll_view)
 
-        self.add_widget(main_layout)
+        self.add_widget(self.main_layout)
 
     def select_browse_option(self, option):
 
-        if option == "By Category":
+        self.selected_option = option
+        
+        if self.selected_option == "By Category":
 
-            self.app.open_explore_by_screen("category")
+            self.app.switch_screen("explore_by_categories")
 
-        elif option == "By Cuisine":
+        # else:
+        #     self.app.open_list_screen()
+        # elif option == "By Cuisine":
 
-            self.app.open_explore_by_screen("cuisine")
-    
-    def on_pre_enter(self):
-
-        app = App.get_running_app()
-
-        app.header.update_header(
-            title="Home",
-            left_button_text=None
-        )
+        #     self.app.open_explore_by_screen("cuisine")

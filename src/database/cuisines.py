@@ -54,7 +54,7 @@ def get_all_cuisines():
             cuisine_id,
             cuisine_name
         FROM cuisines
-        ORDER BY cuisine_id
+        ORDER BY cuisine_name
         """
     )
 

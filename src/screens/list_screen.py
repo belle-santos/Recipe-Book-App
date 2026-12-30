@@ -30,6 +30,8 @@ class ListScreen(Screen, Helper):
         self.selected_meal_type_id = None
         self.selected_meal_type_name = None
 
+        self.selected_category = "All Categories"
+
         self.last_page = None
         self.selected = []
 
@@ -161,7 +163,7 @@ class ListScreen(Screen, Helper):
             ingredients=None
     ):
 
-        self.recipe_grid.clear_widgets()
+        self.tile_grid.clear_widgets()
 
         recipes = search_recipes(
             keywords,
@@ -170,7 +172,7 @@ class ListScreen(Screen, Helper):
             cuisines,
             ingredients
         )
-        categories = self.app.categories
+        # categories = self.app.categories
 
         selected_category_id = None
 
@@ -220,12 +222,12 @@ class ListScreen(Screen, Helper):
             recipe_tile.size_hint_y = None
             recipe_tile.height = 190
 
-            self.recipe_grid.add_widget(recipe_tile)
+            self.tile_grid.add_widget(recipe_tile)
 
         # No recipes found
         if displayed_recipes == 0:
 
-            self.recipe_grid.add_widget(
+            self.tile_grid.add_widget(
                 Label(
                     text="No recipes found.",
                     size_hint_y=None,

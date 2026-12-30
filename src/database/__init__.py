@@ -9,3 +9,13 @@ from .categories import (
     get_categories_by_meal_type
 )
 from .ingredients import add_ingredient
+
+from .recipes import (
+    add_recipe, 
+    search_recipes
+)
+
+from .cuisines import (
+    add_cuisine, 
+    get_all_cuisines
+)

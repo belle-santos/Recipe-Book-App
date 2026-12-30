@@ -8,7 +8,15 @@ from kivy.graphics import Color, Rectangle
 
 class Header(BoxLayout):
 
-    def __init__(self, **kwargs):
+    def __init__(
+            self,
+            title="",
+            left_button_text=None,
+            left_button_action=None,
+            right_button_text=None,
+            right_button_action=None,
+            **kwargs
+    ):
         super().__init__(**kwargs)
 
         self.orientation = "vertical"
@@ -16,12 +24,70 @@ class Header(BoxLayout):
         self.height = 55
 
         # Header row
-        self.header = FloatLayout(
+        header = FloatLayout(
             size_hint_y=None,
             height=50
         )
 
-        self.add_widget(self.header)
+        self.add_widget(header)
+
+        # Left button
+        if left_button_text is not None:
+
+            left_button = Button(
+                text=left_button_text,
+                font_name="seguisym.ttf",
+                font_size=28,
+                color=(0.1, 0.1, 0.1, 1),
+                background_normal="",
+                background_down="",
+                background_color=(0, 0, 0, 0),
+                size_hint=(None, None),
+                size=(40, 50),
+                pos_hint={"x": 0, "center_y": 0.5}
+            )
+
+            if left_button_action is not None:
+                left_button.bind(
+                    on_release=left_button_action
+                )
+
+            header.add_widget(left_button)
+
+        # Right button
+        if right_button_text is not None:
+
+            right_button = Button(
+                text=right_button_text,
+                font_name="seguisym.ttf",
+                font_size=28,
+                color=(0.1, 0.1, 0.1, 1),
+                background_normal="",
+                background_down="",
+                background_color=(0, 0, 0, 0),
+                size_hint=(None, None),
+                size=(40, 50),
+                pos_hint={"right": 1, "center_y": 0.5}
+            )
+
+            if right_button_action is not None:
+                right_button.bind(
+                    on_release=right_button_action
+                )
+
+            header.add_widget(right_button)
+
+        # Centred title
+        page_title = Label(
+            text=title,
+            font_size=22,
+            bold=True,
+            color=(0.1, 0.1, 0.1, 1),
+            size_hint=(1, 1),
+            pos_hint={"center_x": 0.5, "center_y": 0.5}
+        )
+
+        header.add_widget(page_title)
 
         # Underline
         underline = Widget(
@@ -46,76 +112,3 @@ class Header(BoxLayout):
         )
 
         self.add_widget(underline)
-
-        self.update_header(
-            title="Home",
-            left_button_text=None
-        )
-
-    def update_header(
-            self,
-            title,
-            left_button_text="↩",
-            left_button_action=None,
-            right_button_text=None,
-            right_button_action=None
-    ):
-
-        # Clear previous header contents
-        self.header.clear_widgets()
-
-        # Left button
-        if left_button_text is not None:
-
-            left_button = Button(
-                text=left_button_text,
-                font_name="seguisym.ttf",
-                font_size=28,
-                color=(0.1, 0.1, 0.1, 1),
-                background_normal="",
-                background_down="",
-                background_color=(0, 0, 0, 0),
-                size_hint=(None, None),
-                size=(40, 50),
-                pos_hint={"x": 0, "center_y": 0.5}
-            )
-
-            if left_button_action is not None:
-                left_button.bind(on_release=left_button_action)
-
-            self.header.add_widget(left_button)
-
-        # Right button
-        if right_button_text is not None:
-
-            right_button = Button(
-                text=right_button_text,
-                font_name="seguisym.ttf",
-                font_size=28,
-                color=(0.1, 0.1, 0.1, 1),
-                background_normal="",
-                background_down="",
-                background_color=(0, 0, 0, 0),
-                size_hint=(None, None),
-                size=(40, 50),
-                pos_hint={"right": 1, "center_y": 0.5}
-            )
-
-            if right_button_action is not None:
-                right_button.bind(
-                    on_release=right_button_action
-                )
-
-            self.header.add_widget(right_button)
-        
-        # Centred title
-        page_title = Label(
-            text=title,
-            font_size=22,
-            bold=True,
-            color=(0.1, 0.1, 0.1, 1),
-            size_hint=(1, 1),
-            pos_hint={"center_x": 0.5, "center_y": 0.5}
-        )
-
-        self.header.add_widget(page_title)
