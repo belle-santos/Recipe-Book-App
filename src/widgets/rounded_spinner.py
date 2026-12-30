@@ -15,7 +15,7 @@ class RoundedSpinner(Spinner):
             self.background_color = (0, 0, 0, 0)
 
             # Set the height of each dropdown option.
-            self.height = 35
+            self.height = 30
 
             # Draw the dropdown option background and border.
             with self.canvas.before:
@@ -25,7 +25,7 @@ class RoundedSpinner(Spinner):
                 self.option_background = RoundedRectangle(
                     pos=self.pos,
                     size=self.size,
-                    radius=[15]
+                    radius=[10]
                 )
 
                 Color(0.7, 0.7, 0.7, 1)
@@ -36,7 +36,7 @@ class RoundedSpinner(Spinner):
                         self.y,
                         self.width,
                         self.height,
-                        15
+                        10
                     ),
                     width=1
                 )
@@ -57,15 +57,15 @@ class RoundedSpinner(Spinner):
                 instance.y,
                 instance.width,
                 instance.height,
-                15
+                10
             )
 
     def __init__(
             self,
             text="",
             values=(),
-            height=40,
-            font_size=14,
+            height=35,
+            font_size=16,
             size_hint_x=1,
             **kwargs
         ):
@@ -94,7 +94,7 @@ class RoundedSpinner(Spinner):
             self.spinner_background = RoundedRectangle(
                 pos=self.pos,
                 size=self.size,
-                radius=[15]
+                radius=[10]
             )
 
         # Draw the main spinner border.
@@ -108,7 +108,7 @@ class RoundedSpinner(Spinner):
                     self.y,
                     self.width,
                     self.height,
-                    15
+                    10
                 ),
                 width=1
             )
@@ -129,5 +129,5 @@ class RoundedSpinner(Spinner):
             instance.y,
             instance.width,
             instance.height,
-            15
+            10
         )

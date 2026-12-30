@@ -11,7 +11,7 @@ CREATE_TABLES = [
         cuisine_id INTEGER,
 
         FOREIGN KEY (cuisine_id)
-            REFERENCES cuisine(cuisine_id)
+            REFERENCES cuisines(cuisine_id)
             ON DELETE SET NULL
     );
     """,
