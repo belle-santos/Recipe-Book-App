@@ -78,7 +78,7 @@ class Header(BoxLayout):
             header.add_widget(right_button)
 
         # Centred title
-        page_title = Label(
+        self.page_title = Label(
             text=title,
             font_size=22,
             bold=True,
@@ -87,7 +87,7 @@ class Header(BoxLayout):
             pos_hint={"center_x": 0.5, "center_y": 0.5}
         )
 
-        header.add_widget(page_title)
+        header.add_widget(self.page_title)
 
         # Underline
         underline = Widget(
@@ -112,3 +112,7 @@ class Header(BoxLayout):
         )
 
         self.add_widget(underline)
+
+    def update_title(self, new_title):
+
+        self.page_title.text = new_title

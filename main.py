@@ -72,23 +72,9 @@ class RecipeBookApp(App):
 
         self.screen_manager.current = "explore_by"
 
-    def open_list_screen(
-            self,
-            keywords=None,
-            meal_types=None,
-            categories=None,
-            cuisines=None,
-            ingredients=None
-    ):
-
+    def open_list_screen(self, explore_by, meal_type=None):
         self.switch_screen("list")
-        self.list_screen.refresh_recipe_list(
-            keywords=keywords,
-            meal_types=meal_types,
-            categories=categories,
-            cuisines=cuisines,
-            ingredients=ingredients
-        )
+        self.list_screen.show(explore_by=explore_by, meal_type=meal_type)
 
     def switch_screen(self, screen_name):
 
@@ -101,8 +87,9 @@ class RecipeBookApp(App):
 
         self.screen_manager.current = screen_name
 
+
     def go_back(self):
-        print(self.navigation_history)
+
         if not self.navigation_history:
             return
 

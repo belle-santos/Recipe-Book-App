@@ -8,7 +8,10 @@ from .categories import (
     get_all_categories,
     get_categories_by_meal_type
 )
-from .ingredients import add_ingredient
+from .ingredients import (
+    add_ingredient,
+    get_all_ingredients
+)
 
 from .recipes import (
     add_recipe, 

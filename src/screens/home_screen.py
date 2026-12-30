@@ -78,8 +78,7 @@ class HomeScreen(Screen):
         browse_options = [
             "By Category",
             "By Cuisine",
-            "By Ingredients",
-            "By Meal Type",
+            "By Ingredient",
             "Favourites",
             "All Recipes"
         ]
@@ -120,11 +119,7 @@ class HomeScreen(Screen):
         self.selected_option = option
         
         if self.selected_option == "By Category":
-
             self.app.switch_screen("explore_by_categories")
 
-        # else:
-        #     self.app.open_list_screen()
-        # elif option == "By Cuisine":
-
-        #     self.app.open_explore_by_screen("cuisine")
+        else:
+            self.app.open_list_screen(option)

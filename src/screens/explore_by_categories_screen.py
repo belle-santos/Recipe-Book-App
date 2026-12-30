@@ -34,7 +34,7 @@ class ExploreByCategories(Screen):
 
         # Add header
         self.header = Header(
-            title="Categories",
+            title="By Category",
             left_button_text="↩",
             left_button_action=lambda instance:self.app.go_back()
         )
@@ -52,26 +52,6 @@ class ExploreByCategories(Screen):
             padding=[0, 5],
             size_hint_y=None
         )
-
-        # Introduction
-        heading = Label(
-            text="Explore Recipes",
-            font_size=18,
-            bold=True,
-            color=(0.15, 0.15, 0.15, 1),
-            size_hint_y=None,
-            height=30,
-            halign="left",
-            valign="middle"
-        )
-
-        heading.bind(
-            size=lambda instance, value: setattr(
-                instance, "text_size", value
-            )
-        )
-
-        self.button_layout.add_widget(heading)
 
         self.button_layout.bind(
             minimum_height=self.button_layout.setter("height")
@@ -101,7 +81,10 @@ class ExploreByCategories(Screen):
             button.bind(
                 on_release=lambda instance,
                     meal_type=meal_type_name:
-                    self.app.open_list_screen(meal_types=meal_type)
+                    self.app.open_list_screen(
+                        explore_by="By Category", 
+                        meal_type=meal_type
+                        )
             )
 
             self.button_layout.add_widget(button)
